@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Chats</h2>
+                <button id="new-chat-btn" class="primary-btn">+ New Chat</button>
+            </div>
+            <ul id="chat-list" class="chat-list">
+                <!-- Chat history items will appear here -->
+            </ul>
+            <div class="sidebar-footer">
+                <button id="settings-btn" class="secondary-btn">⚙️ Settings</button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-area">
+            <header class="chat-header">
+                <h2 id="current-chat-title">New Chat</h2>
+                <div class="header-actions">
+                    <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn">☰</button>
+                </div>
+            </header>
+
+            <div id="chat-messages" class="chat-messages">
+                <!-- Messages will appear here -->
+                <div class="message system">
+                    <div class="message-content">Welcome! Please configure your API key in the settings to start
+                        chatting.</div>
+                </div>
+            </div>
+
+            <!-- Upload Preview -->
+            <div id="upload-preview" class="upload-preview hidden">
+                <span id="upload-filename">filename.jpg</span>
+                <button id="clear-upload-btn" class="icon-btn">❌</button>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <div class="input-wrapper">
+                    <input type="file" id="file-upload" class="hidden" accept="image/*,.txt,.pdf">
+                    <button id="upload-btn" class="icon-btn" title="Upload File">📎</button>
+                    <button id="image-gen-mode-btn" class="icon-btn" title="Toggle Image Generation Mode">🎨</button>
+                    <textarea id="message-input" placeholder="Type a message..." rows="1"></textarea>
+                    <button id="send-btn" class="primary-btn">Send</button>
+                </div>
+                <div class="input-footer">
+                    <small id="current-mode-indicator">Mode: Text Chat</small>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button id="close-settings-btn" class="icon-btn">❌</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="api-key">OpenAI API Key</label>
+                    <div class="password-input">
+                        <input type="password" id="api-key" placeholder="sk-...">
+                        <button id="toggle-api-key" class="icon-btn">👁️</button>
+                    </div>
+                    <small class="warning-text">Keys are stored locally in your browser. Not secure for
+                        production.</small>
+                </div>
+
+                <h3>Models</h3>
+                <div class="form-group">
+                    <label for="model-chat">Chat Model</label>
+                    <select id="model-chat">
+                        <option value="gpt-4o-mini">gpt-4o-mini</option>
+                        <option value="gpt-5-mini">gpt-5-mini</option>
+                        <option value="gpt-5-nano">gpt-5-nano</option>
+                        <option value="gpt-4.1-nano">gpt-4.1-nano</option>
+                        <option value="o4-mini">o4-mini</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="model-vision">Vision Model</label>
+                    <select id="model-vision">
+                        <option value="gpt-4o-mini">gpt-4o-mini</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="model-tts">TTS Model (Voice)</label>
+                    <select id="model-tts">
+                        <option value="tts-1">tts-1</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="model-stt">STT Model (Transcription)</label>
+                    <select id="model-stt">
+                        <option value="whisper-1">whisper-1</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="model-image">Image Generation</label>
+                    <select id="model-image">
+                        <option value="gpt-image-1-mini">gpt-image-1-mini</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="model-embeddings">Embeddings</label>
+                    <select id="model-embeddings">
+                        <option value="text-embedding-3-small">text-embedding-3-small</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="save-settings-btn" class="primary-btn">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
